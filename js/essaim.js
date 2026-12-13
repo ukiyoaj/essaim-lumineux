@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  /* ---------- Réglages ---------- */
+  // Réglages
   const AMBIANCES = [
     { id: 'emeraude', nom: 'Émeraude', couleurs: ['#3dff7a', '#a6ff3d', '#ffd84a', '#ff9a3d'] },
     { id: 'neon',     nom: 'Néon',     couleurs: ['#00e5ff', '#7a5cff', '#ff3df2', '#e8f6ff'] },
@@ -26,14 +26,14 @@
   };
   const CLE = 'essaim-lumineux:reglages';
 
-  /* ---------- Éléments ---------- */
+  // Éléments
   const $ = (id) => document.getElementById(id);
   const canvas = $('essaim');
   const ciel = $('ciel');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
   if (!gl) { $('erreur').hidden = false; return; }
 
-  /* ---------- Réglages sauvegardés ---------- */
+  // Réglages sauvegardés
   let reglages = Object.assign({}, DEFAUT);
   try {
     const s = JSON.parse(localStorage.getItem(CLE));
@@ -41,7 +41,7 @@
   } catch (e) { /* stockage indisponible */ }
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(reglages)); } catch (e) {} };
 
-  /* ---------- Shaders ---------- */
+  // Shaders
   const VS = `
     attribute vec2 aPos;
     attribute vec4 aCol;
@@ -81,7 +81,7 @@
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE);   // additif : les aiguilles brillent
   gl.clearColor(0, 0, 0, 0);
 
-  /* ---------- Particules ---------- */
+  // Particules
   let N = 0;
   let x, y, vx, vy, dx, dy, R, A, K, L, S, C, verts;
   const pal = new Float32Array(4 * 3);  // 4 couleurs RGB
@@ -125,7 +125,7 @@
     }
   }
 
-  /* ---------- Taille de l'écran + ciel étoilé ---------- */
+  // Taille de l'écran + ciel étoilé
   function redimensionner() {
     dpr = Math.min(2, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight; base = Math.min(W, H);
@@ -145,7 +145,7 @@
     if (N) for (let i = 0; i < N; i++) R[i] = rayon();
   }
 
-  /* ---------- Souris / doigt ---------- */
+  // Souris / doigt
   const souris = { x: 0, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, derniere: -1e9, vitesse: 0 };
   const aide = $('aide');
   if (MOBILE) aide.textContent = 'Glisse ton doigt · touche pour disperser';
@@ -170,7 +170,7 @@
   });
   addEventListener('resize', redimensionner);
 
-  /* ---------- Simulation ---------- */
+  // Simulation
   let anneau = 1, rot = 0, t0 = performance.now(), temps = 0;
 
   function simuler(dt) {
@@ -207,7 +207,7 @@
     }
   }
 
-  /* ---------- Dessin : chaque aiguille = 2 triangles, queue transparente, pointe claire ---------- */
+  // Dessin : chaque aiguille = 2 triangles, queue transparente, pointe claire
   function dessiner() {
     let o = 0;
     const lw = MOBILE ? 1.4 : 1.25;
@@ -255,7 +255,7 @@
     requestAnimationFrame(boucle);
   }
 
-  /* ---------- Horloge ---------- */
+  // Horloge
   const heure = $('heure'), date = $('date');
   const deux = (n) => String(n).padStart(2, '0');
   function tic() {
@@ -265,7 +265,7 @@
     setTimeout(tic, 1000 - d.getMilliseconds() + 5);
   }
 
-  /* ---------- Panneau de personnalisation ---------- */
+  // Panneau de personnalisation
   const panneau = $('panneau'), ouvrir = $('ouvrir');
   const presets = $('presets'), perso = $('perso');
   const nombre = $('nombre'), taille = $('taille'), voirHorloge = $('voir-horloge');
@@ -320,7 +320,7 @@
     appliquerCouleurs(); majPanneau(); sauver();
   });
 
-  /* ---------- Démarrage ---------- */
+  // Démarrage
   redimensionner();
   souris.x = souris.sx = souris.lx = W / 2;
   souris.y = souris.sy = souris.ly = H * 0.42;
